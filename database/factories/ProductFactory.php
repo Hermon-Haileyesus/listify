@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\User;
 
 /**
  * @extends Factory<Model>
@@ -18,7 +19,8 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => fake()->sentence(),
+           'title' => fake()->sentence(3),
+           'image' => null,
             'tags' => fake()->words(3, true),
             'company' => fake()->company(),
             'location' => fake()->city(),
