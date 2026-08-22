@@ -14,7 +14,7 @@ class ProductController extends Controller
     {
         $products = Product::latest()
             ->filter(request(['tag', 'search']))
-            ->paginate(6)
+            ->paginate(3)
             ->withQueryString();
 
         return Inertia::render('products/index', [
@@ -46,11 +46,12 @@ class ProductController extends Controller
             'image' => ['nullable', 'image', 'max:2048'],
         ]);
         if ($request->hasFile('image')) {
-            $formFields['image'] = $request->file('image')->store('images', 'public');
+            $image = $request->file('image'); //php artisan storage:link TO allow public access to storage folder
+            $formFields['image'] = $image->storeAs('images', $image->getClientOriginalName(), 'public');
         }
         $formFields['user_id'] = Auth::id();
         Product::create($formFields);
-        return redirect('/')->with('message', 'Product created successfully!');
+        return redirect()->route('products.manage')->with('message', 'productCreated');
     }
 
     //Show Edit Form
@@ -78,10 +79,10 @@ class ProductController extends Controller
         if ($request->hasFile('image')) {
             if($product->image && Storage::disk('public')->exists($product->image)) {
             Storage::disk('public')->delete($product->image);}
-            $formFields['image'] = $request->file('image')->store('images', 'public');
+            $formFields['image'] = $request->file('image')->storeAs('images', $request->file('image')->getClientOriginalName(), 'public');
         }
         $product->update($formFields);
-        return back()->with('message', 'Product updated successfully!');
+        return redirect()->route('products.manage')->with('message', 'productUpdated');
     }
 
     //Delete Product
@@ -95,7 +96,7 @@ class ProductController extends Controller
             Storage::disk('public')->delete($product->image);
         }
         $product->delete();
-        return redirect('/')->with('message', 'Product deleted successfully');
+        return redirect()->route('products.manage')->with('message', 'productDeleted');
     }
      // Manage Products
     public function manage() {
