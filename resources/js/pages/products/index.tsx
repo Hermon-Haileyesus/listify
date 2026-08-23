@@ -64,7 +64,7 @@ export default function Products({ products }: Props) {
 
     return (
         <Layout>
-            <Head title="Listify" />
+            <Head title="Products" />
 
             {/* Hero */}
             <section className="mx-auto max-w-6xl px-5 py-16 md:py-24">

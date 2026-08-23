@@ -15,7 +15,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                 src={
                     product.image
                         ? `/storage/${product.image}`
-                        : '/images/no-image.jpg'
+                        : '/images/no-image.png'
                 }
                 alt={product.title}
                 loading="lazy"

@@ -134,7 +134,7 @@ export default function ManageProducts({ products }: Props) {
                                     />
                                 ) : (
                                     <img
-                                        src="/images/no-image.jpg"
+                                        src="/images/no-image.png"
                                         alt={t('noImage')}
                                         width={80}
                                         height={80}
