@@ -30,6 +30,7 @@ export default function EditProduct({ product }: Props) {
         tags: product.tags,
         description: product.description,
         image: null as File | null,
+        remove_image: false,
     });
 
     const handleImageChange = (
@@ -42,6 +43,7 @@ export default function EditProduct({ product }: Props) {
         }
 
         setData('image', file);
+        setData('remove_image', false);
 
         const reader = new FileReader();
 
@@ -54,8 +56,10 @@ export default function EditProduct({ product }: Props) {
 
     const removeImage = () => {
         setData('image', null);
+        setData('remove_image', true);
         setImageDraft(undefined);
     };
+
 
     const handleSubmit = (
         e: React.FormEvent<HTMLFormElement>,
