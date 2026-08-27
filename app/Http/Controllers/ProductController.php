@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;
@@ -7,9 +8,23 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
 
-
 class ProductController extends Controller
 {
+    // Create the public Supabase image URL
+    private function imageUrl(?string $image): ?string
+    {
+        if (!$image) {
+            return null;
+        }
+
+        return rtrim(config('services.supabase.url'), '/')
+            . '/storage/v1/object/public/'
+            . config('services.supabase.bucket')
+            . '/'
+            . $image;
+    }
+
+    // Show all products
     public function index()
     {
         $products = Product::latest()
@@ -17,24 +32,35 @@ class ProductController extends Controller
             ->paginate(3)
             ->withQueryString();
 
+        $products->through(function ($product) {
+            $product->image_url = $this->imageUrl($product->image);
+
+            return $product;
+        });
+
         return Inertia::render('products/index', [
             'products' => $products,
         ]);
     }
-    //show single listing
-    public  function show(Product $product)
+
+    // Show single product
+    public function show(Product $product)
     {
+        $product->image_url = $this->imageUrl($product->image);
+
         return Inertia::render('products/show', [
-            'product' => $product
+            'product' => $product,
         ]);
     }
-    //show create form
-    public  function create()
+
+    // Show create form
+    public function create()
     {
         return Inertia::render('products/create');
     }
-    //store listing data
-    public  function store(Request $request)
+
+    // Store product data
+    public function store(Request $request)
     {
         $formFields = $request->validate([
             'title' => 'required',
@@ -45,27 +71,43 @@ class ProductController extends Controller
             'description' => 'required',
             'image' => ['nullable', 'image', 'max:2048'],
         ]);
+
+        // Upload image to Supabase Storage
+        // Only the storage path is saved in the database.
         if ($request->hasFile('image')) {
-            $image = $request->file('image'); //php artisan storage:link TO allow public access to storage folder
-            $formFields['image'] = $image->storeAs('images', $image->getClientOriginalName(), 'public');
+            $formFields['image'] = $request->file('image')
+                ->store('images', 's3');
         }
+
         $formFields['user_id'] = Auth::id();
+
         Product::create($formFields);
-        return redirect()->route('products.manage')->with('message', 'productCreated');
+
+        return redirect()
+            ->route('products.manage')
+            ->with('message', 'productCreated');
     }
 
-    //Show Edit Form
-    public function edit(Product $product){
-       // dd($product->title);
-       if ($product->user_id != Auth::id()) {
-        abort(403, 'Unauthorized Action'); }
-        return Inertia::render('products/edit', ['product'=>$product]);
-    }
-
-    //Update Product
-    public function update(Product $product, Request $request){
+    // Show edit form
+    public function edit(Product $product)
+    {
         if ($product->user_id != Auth::id()) {
-        abort(403, 'Unauthorized Action');}
+            abort(403, 'Unauthorized Action');
+        }
+
+        $product->image_url = $this->imageUrl($product->image);
+
+        return Inertia::render('products/edit', [
+            'product' => $product,
+        ]);
+    }
+
+    // Update product
+    public function update(Product $product, Request $request)
+    {
+        if ($product->user_id != Auth::id()) {
+            abort(403, 'Unauthorized Action');
+        }
 
         $formFields = $request->validate([
             'title' => 'required',
@@ -74,35 +116,67 @@ class ProductController extends Controller
             'website' => 'required',
             'tags' => 'required',
             'description' => 'required',
-            'image' => ['nullable', 'image', 'max:2048']
+            'image' => ['nullable', 'image', 'max:2048'],
         ]);
+
+        // Replace old image if a new image was uploaded
         if ($request->hasFile('image')) {
-            if($product->image && Storage::disk('public')->exists($product->image)) {
-            Storage::disk('public')->delete($product->image);}
-            $formFields['image'] = $request->file('image')->storeAs('images', $request->file('image')->getClientOriginalName(), 'public');
+
+            // Delete old image from Supabase
+            if ($product->image) {
+                Storage::disk('s3')->delete($product->image);
+            }
+
+            // Upload new image to Supabase
+            // Only the path is saved in the database.
+            $formFields['image'] = $request->file('image')
+                ->store('images', 's3');
         }
+
         $product->update($formFields);
-        return redirect()->route('products.manage')->with('message', 'productUpdated');
+
+        return redirect()
+            ->route('products.manage')
+            ->with('message', 'productUpdated');
     }
 
-    //Delete Product
-    public function destroy(Product $product) {
-        // Make sure logged in user is owner
-        if($product->user_id != Auth::id()) {
+    // Delete product
+    public function destroy(Product $product)
+    {
+        // Make sure logged-in user owns the product
+        if ($product->user_id != Auth::id()) {
             abort(403, 'Unauthorized Action');
         }
 
-        if($product->image && Storage::disk('public')->exists($product->image)) {
-            Storage::disk('public')->delete($product->image);
+        // Delete image from Supabase Storage
+        if ($product->image) {
+            Storage::disk('s3')->delete($product->image);
         }
+
+        // Delete product from database
         $product->delete();
-        return redirect()->route('products.manage')->with('message', 'productDeleted');
+
+        return redirect()
+            ->route('products.manage')
+            ->with('message', 'productDeleted');
     }
-     // Manage Products
-    public function manage() {
+
+    // Manage products
+    public function manage()
+    {
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-        return Inertia::render('products/manage', ['products' => $user->products()->latest()->get()]);
+        $products = $user->products()
+            ->latest()
+            ->get();
+
+        $products->each(function ($product) {
+            $product->image_url = $this->imageUrl($product->image);
+        });
+
+        return Inertia::render('products/manage', [
+            'products' => $products,
+        ]);
     }
 }
