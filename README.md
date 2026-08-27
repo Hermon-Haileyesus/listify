@@ -35,10 +35,16 @@ Start the application with Docker:
 
 docker compose up --build
 
-Run the database migrations:
+Run the database migrations for local:
 
 docker compose exec app php artisan migrate
 
+Run the database migrations for production(deploy):
+php artisan migrate --force
+
+to have fake data for just to see 
+
+docker compose exec app php artisan db:seed
 Create the storage link for uploaded images:
 
 docker compose exec app php artisan storage:link

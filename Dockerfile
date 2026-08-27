@@ -66,4 +66,4 @@ ENV PORT=10000
 EXPOSE 10000
 
 # Start Laravel
-CMD ["sh", "-c", "php artisan storage:link && php artisan config:cache && php artisan route:cache && php artisan serve --host=0.0.0.0 --port=${PORT}"]
+CMD ["sh", "-c", "php artisan config:cache && php artisan route:cache && php artisan serve --host=0.0.0.0 --port=${PORT}"]
