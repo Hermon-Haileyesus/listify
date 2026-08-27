@@ -110,7 +110,7 @@ export default function Products({ products }: Props) {
                             }
                             placeholder={t('searchPlaceholder')}
                             aria-label={t('search')}
-                            className="h-10 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                            className="h-10 w-full rounded-md border border-input bg-background pl-9 pr-3  text-base outline-none transition focus:ring-2 focus:ring-ring"
                         />
                     </div>
                 </div>

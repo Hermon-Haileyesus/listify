@@ -122,7 +122,7 @@ export default function EditProduct({ product }: Props) {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.title && (
@@ -151,7 +151,7 @@ export default function EditProduct({ product }: Props) {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.company && (
@@ -180,7 +180,7 @@ export default function EditProduct({ product }: Props) {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.location && (
@@ -209,7 +209,7 @@ export default function EditProduct({ product }: Props) {
                                 }
                                 placeholder="www.example.com"
                                 required
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.website && (
@@ -239,7 +239,7 @@ export default function EditProduct({ product }: Props) {
                                 required
                                 maxLength={120}
                                 placeholder="e.g. laptop, electronics, technology"
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.tags && (
@@ -271,7 +271,7 @@ export default function EditProduct({ product }: Props) {
                                 required
                                 rows={5}
                                 maxLength={600}
-                                className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.description && (

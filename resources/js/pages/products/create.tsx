@@ -73,7 +73,7 @@ export default function CreateProduct() {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5  text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.title && (
@@ -102,7 +102,7 @@ export default function CreateProduct() {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.company && (
@@ -131,7 +131,7 @@ export default function CreateProduct() {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.location && (
@@ -160,7 +160,7 @@ export default function CreateProduct() {
                                 }
                                 placeholder="https://example.com"
                                 required
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.website && (
@@ -190,7 +190,7 @@ export default function CreateProduct() {
                                 required
                                 maxLength={120}
                                 placeholder="e.g. laptop, electronics, technology"
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.tags && (
@@ -219,7 +219,7 @@ export default function CreateProduct() {
                                 required
                                 rows={5}
                                 maxLength={600}
-                                className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
+                                className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
                             />
 
                             {errors.description && (
@@ -249,7 +249,7 @@ export default function CreateProduct() {
                                         e.target.files?.[0] ?? null,
                                     )
                                 }
-                                className="mt-1.5 block w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm file:mr-4 file:rounded-full file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground"
+                                className="mt-1.5 block w-full rounded-xl border border-input bg-background px-4 py-2.5  text-base file:mr-4 file:rounded-full file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground"
                             />
 
                             <p className="mt-1 text-xs text-muted-foreground">

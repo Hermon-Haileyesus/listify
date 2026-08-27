@@ -122,7 +122,7 @@ export default function EditAccount() {
                             required
                             minLength={3}
                             maxLength={120}
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
                         />
 
                         {errors.name && (
@@ -145,7 +145,7 @@ export default function EditAccount() {
                                 setData('email', e.target.value)
                             }
                             required
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
                         />
 
                         {errors.email && (
@@ -179,7 +179,7 @@ export default function EditAccount() {
                                 setData('password', e.target.value)
                             }
                             autoComplete="new-password"
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
                         />
 
                         {errors.password && (
@@ -205,7 +205,7 @@ export default function EditAccount() {
                                 )
                             }
                             autoComplete="new-password"
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
                         />
 
                         {errors.password_confirmation && (

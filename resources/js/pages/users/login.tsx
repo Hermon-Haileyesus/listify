@@ -56,7 +56,7 @@ export default function LoginPage() {
                             onChange={(e) =>
                                 setData('email', e.target.value)
                             }
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
                         />
 
                         {errors.email && (
@@ -78,7 +78,7 @@ export default function LoginPage() {
                             onChange={(e) =>
                                 setData('password', e.target.value)
                             }
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
                         />
 
                         {errors.password && (
