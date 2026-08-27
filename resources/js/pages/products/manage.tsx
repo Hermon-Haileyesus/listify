@@ -123,24 +123,14 @@ export default function ManageProducts({ products }: Props) {
                                 className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-card p-4"
                             >
                                 {/* Product image */}
-                                {product.image ? (
-                                    <img
-                                        src={`/storage/${product.image}`}
-                                        alt={product.title}
-                                        loading="lazy"
-                                        width={80}
-                                        height={80}
-                                        className="size-20 shrink-0 rounded-xl object-cover"
+                                 <img
+                                    src={product.image_url || '/images/no-image.png'}
+                                    alt={product.image ? product.title : t('noImage')}
+                                    loading="lazy"
+                                    width={80}
+                                    height={80}
+                                    className="size-20 shrink-0 rounded-xl object-cover"
                                     />
-                                ) : (
-                                    <img
-                                        src="/images/no-image.png"
-                                        alt={t('noImage')}
-                                        width={80}
-                                        height={80}
-                                        className="size-20 shrink-0 rounded-xl object-cover"
-                                    />
-                                )}
 
                                 {/* Product information */}
                                 <div className="min-w-0 flex-1">

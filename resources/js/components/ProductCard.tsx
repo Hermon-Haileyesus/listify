@@ -12,11 +12,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     return (
         <article className="group overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg">
             <img
-                src={
-                    product.image
-                        ? `/storage/${product.image}`
-                        : '/images/no-image.png'
-                }
+                src={product.image_url || '/images/no-image.png'}
                 alt={product.title}
                 loading="lazy"
                 className="aspect-4/3 w-full object-cover"

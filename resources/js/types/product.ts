@@ -3,6 +3,7 @@ export type Product = {
     user_id: number;
     title: string;
     image: string | null;
+    image_url: string | null;
     tags: string;
     company: string;
     location: string;

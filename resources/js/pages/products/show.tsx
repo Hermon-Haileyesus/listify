@@ -31,11 +31,7 @@ export default function ShowProduct({ product }: Props) {
                 </p>
 
                 <img
-                    src={
-                        product.image
-                            ? `/storage/${product.image}`
-                            : '/images/no-image.jpg'
-                    }
+                    src={product.image_url || '/images/no-image.png'}
                     alt={product.title}
                     loading="lazy"
                     width={1024}

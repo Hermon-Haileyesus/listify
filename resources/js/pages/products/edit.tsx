@@ -12,9 +12,7 @@ export default function EditProduct({ product }: Props) {
     const { t } = useTranslation();
 
     const [imageDraft, setImageDraft] = useState<string | undefined>(
-        product.image
-            ? `/storage/${product.image}`
-            : undefined,
+        product.image_url || undefined,
     );
 
     const {
@@ -239,12 +237,6 @@ export default function EditProduct({ product }: Props) {
                                 placeholder="e.g. laptop, electronics, technology"
                                 className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-sm outline-none transition focus:ring-2 focus:ring-ring"
                             />
-
-                            {errors.tags && (
-                                <p className="mt-1 text-sm text-destructive">
-                                    {errors.tags}
-                                </p>
-                            )}
 
                             {errors.tags && (
                                 <p className="mt-1 text-sm text-destructive">
