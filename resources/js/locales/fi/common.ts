@@ -96,7 +96,7 @@ const fiCommon = {
     good: "Hyvä",
     fair: "Tyydyttävä",
     poor: "Huono",
-
+    viewProduct: "Näytä tuote",
     editAccount: "Muokkaa tiliä",
     updateAccountSub: "Päivitä tilisi tietoja.",
 

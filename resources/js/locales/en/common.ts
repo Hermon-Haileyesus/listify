@@ -94,7 +94,7 @@ const enCommon = {
     good: "Good",
     fair: "Fair",
     poor: "Poor",
-
+    viewProduct: "View product",
     editAccount: "Edit Account",
     updateAccountSub: "Update your account information.",
 
