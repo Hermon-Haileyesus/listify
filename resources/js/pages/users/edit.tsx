@@ -2,7 +2,7 @@ import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 import Layout from '@/layout/Layout';
 import { useEffect, useState } from 'react';
-
+import { Eye, EyeOff } from 'lucide-react';
 interface User {
     id: number;
     name: string;
@@ -24,6 +24,8 @@ export default function EditAccount() {
     const { auth, flash } = usePage().props as unknown as FlashProps;
 
     const [showMessage, setShowMessage] = useState(true);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const { data, setData, put, processing, errors } = useForm({
         name: auth.user.name,
@@ -157,15 +159,35 @@ export default function EditAccount() {
                             {t('password')}
                         </span>
 
-                        <input
-                            type="password"
-                            value={data.password}
-                            onChange={(e) =>
-                                setData('password', e.target.value)
-                            }
-                            autoComplete="new-password"
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
-                        />
+                        <div className="relative mt-1">
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                value={data.password}
+                                onChange={(e) =>
+                                    setData('password', e.target.value)
+                                }
+                                required
+                                autoComplete="new-password"
+                                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 pr-11 text-base transition outline-none focus:ring-2 focus:ring-primary"
+                            />
+
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                aria-label={
+                                    showPassword
+                                        ? 'Hide password'
+                                        : 'Show password'
+                                }
+                            >
+                                {showPassword ? (
+                                    <EyeOff className="size-5" />
+                                ) : (
+                                    <Eye className="size-5" />
+                                )}
+                            </button>
+                        </div>
 
                         {errors.password && (
                             <p className="mt-1 text-sm text-red-500">
@@ -180,16 +202,40 @@ export default function EditAccount() {
                             {t('confirmPassword')}
                         </span>
 
-                        <input
-                            type="password"
-                            value={data.password_confirmation}
-                            onChange={(e) =>
-                                setData('password_confirmation', e.target.value)
-                            }
-                            autoComplete="new-password"
-                            className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
-                        />
+                        <div className="relative mt-1">
+                            <input
+                                type={showConfirmPassword ? 'text' : 'password'}
+                                value={data.password_confirmation}
+                                onChange={(e) =>
+                                    setData(
+                                        'password_confirmation',
+                                        e.target.value,
+                                    )
+                                }
+                                required
+                                autoComplete="new-password"
+                                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 pr-11 text-base transition outline-none focus:ring-2 focus:ring-primary"
+                            />
 
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setShowConfirmPassword(!showConfirmPassword)
+                                }
+                                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                                aria-label={
+                                    showConfirmPassword
+                                        ? 'Hide password'
+                                        : 'Show password'
+                                }
+                            >
+                                {showConfirmPassword ? (
+                                    <EyeOff className="size-5" />
+                                ) : (
+                                    <Eye className="size-5" />
+                                )}
+                            </button>
+                        </div>
                         {errors.password_confirmation && (
                             <p className="mt-1 text-sm text-red-500">
                                 {errors.password_confirmation}
