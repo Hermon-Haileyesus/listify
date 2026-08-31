@@ -139,7 +139,7 @@ export default function ManageProducts({ products }: Props) {
                                     </p>
 
                                     <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                                        {product.company} · {product.location}
+                                        {product.category} · {product.location}
                                     </p>
 
                                     <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
