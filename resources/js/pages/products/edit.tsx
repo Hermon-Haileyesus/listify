@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Layout from '@/layout/Layout';
 import type { Product } from '@/types';
+import FormSelect from '@/components/FormSelect';
 
 interface Props {
     product: Product;
@@ -15,27 +16,19 @@ export default function EditProduct({ product }: Props) {
         product.image_url || undefined,
     );
 
-    const {
-        data,
-        setData,
-        post,
-        processing,
-        errors,
-    } = useForm({
+    const { data, setData, post, processing, errors } = useForm({
         _method: 'PUT',
         title: product.title,
-        company: product.company,
+        price: String(product.price),
+        category: product.category,
+        condition: product.condition,
         location: product.location,
-        website: product.website,
-        tags: product.tags,
         description: product.description,
         image: null as File | null,
         remove_image: false,
     });
 
-    const handleImageChange = (
-        e: React.ChangeEvent<HTMLInputElement>,
-    ) => {
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
 
         if (!file) {
@@ -60,10 +53,7 @@ export default function EditProduct({ product }: Props) {
         setImageDraft(undefined);
     };
 
-
-    const handleSubmit = (
-        e: React.FormEvent<HTMLFormElement>,
-    ) => {
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         post(`/products/${product.id}`, {
@@ -76,7 +66,6 @@ export default function EditProduct({ product }: Props) {
             <Head title={t('editProduct')} />
 
             <section className="mx-auto w-full max-w-3xl px-5 py-12">
-
                 {/* Back */}
                 <Link
                     href="/products/manage"
@@ -102,7 +91,6 @@ export default function EditProduct({ product }: Props) {
                     className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8"
                 >
                     <div className="space-y-5">
-
                         {/* Product name */}
                         <div>
                             <label
@@ -122,41 +110,129 @@ export default function EditProduct({ product }: Props) {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
+                                className="border-input focus:ring-ring mt-1.5 w-full rounded-xl border bg-background px-4 py-2.5 text-base transition outline-none focus:ring-2"
                             />
 
                             {errors.title && (
-                                <p className="mt-1 text-sm text-destructive">
+                                <p className="text-destructive mt-1 text-sm">
                                     {errors.title}
                                 </p>
                             )}
                         </div>
 
-                        {/* Company */}
+                        {/* Price */}
                         <div>
                             <label
-                                htmlFor="company"
+                                htmlFor="price"
                                 className="text-sm font-medium"
                             >
-                                {t('companyName')}
+                                {t('price')}
                             </label>
 
-                            <input
-                                id="company"
-                                name="company"
-                                type="text"
-                                value={data.company}
-                                onChange={(e) =>
-                                    setData('company', e.target.value)
-                                }
-                                required
-                                maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
+                            <div className="relative mt-1.5">
+                                <span className="absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground">
+                                    €
+                                </span>
+
+                                <input
+                                    id="price"
+                                    name="price"
+                                    type="number"
+                                    value={data.price}
+                                    onChange={(e) =>
+                                        setData('price', e.target.value)
+                                    }
+                                    required
+                                    min="0"
+                                    step="0.01"
+                                    className="border-input focus:ring-ring w-full rounded-xl border bg-background py-2.5 pr-4 pl-9 text-base transition outline-none focus:ring-2"
+                                />
+                            </div>
+
+                            {errors.price && (
+                                <p className="text-destructive mt-1 text-sm">
+                                    {errors.price}
+                                </p>
+                            )}
+                        </div>
+                        {/* Category */}
+                        <div>
+                            <FormSelect
+                                id="category"
+                                label={t('category')}
+                                value={data.category}
+                                onChange={(value) => setData('category', value)}
+                                options={[
+                                    {
+                                        value: 'Electronics',
+                                        label: t('electronics'),
+                                    },
+                                    {
+                                        value: 'Clothing',
+                                        label: t('clothing'),
+                                    },
+                                    {
+                                        value: 'Furniture',
+                                        label: t('furniture'),
+                                    },
+                                    {
+                                        value: 'Sports',
+                                        label: t('sports'),
+                                    },
+                                    {
+                                        value: 'Vehicles',
+                                        label: t('vehicles'),
+                                    },
+                                    {
+                                        value: 'Other',
+                                        label: t('other'),
+                                    },
+                                ]}
                             />
 
-                            {errors.company && (
-                                <p className="mt-1 text-sm text-destructive">
-                                    {errors.company}
+                            {errors.category && (
+                                <p className="text-destructive mt-1 text-sm">
+                                    {errors.category}
+                                </p>
+                            )}
+                        </div>
+
+                        {/* Condition */}
+                        <div>
+                            <FormSelect
+                                id="condition"
+                                label={t('condition')}
+                                value={data.condition}
+                                onChange={(value) =>
+                                    setData('condition', value)
+                                }
+                                options={[
+                                    {
+                                        value: 'New',
+                                        label: t('new'),
+                                    },
+                                    {
+                                        value: 'Like New',
+                                        label: t('likeNew'),
+                                    },
+                                    {
+                                        value: 'Good',
+                                        label: t('good'),
+                                    },
+                                    {
+                                        value: 'Fair',
+                                        label: t('fair'),
+                                    },
+                                    {
+                                        value: 'Poor',
+                                        label: t('poor'),
+                                    },
+                                ]}
+                            />
+
+                            {errors.condition && (
+                                <p className="text-destructive mt-1 text-sm">
+                                    {errors.condition}
                                 </p>
                             )}
                         </div>
@@ -180,71 +256,13 @@ export default function EditProduct({ product }: Props) {
                                 }
                                 required
                                 maxLength={120}
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
+                                placeholder="e.g. Turku"
+                                className="border-input focus:ring-ring mt-1.5 w-full rounded-xl border bg-background px-4 py-2.5 text-base transition outline-none focus:ring-2"
                             />
 
                             {errors.location && (
-                                <p className="mt-1 text-sm text-destructive">
+                                <p className="text-destructive mt-1 text-sm">
                                     {errors.location}
-                                </p>
-                            )}
-                        </div>
-
-                        {/* Website */}
-                        <div>
-                            <label
-                                htmlFor="website"
-                                className="text-sm font-medium"
-                            >
-                                {t('productWebsite')}
-                            </label>
-
-                            <input
-                                id="website"
-                                name="website"
-                                type="text"
-                                value={data.website}
-                                onChange={(e) =>
-                                    setData('website', e.target.value)
-                                }
-                                placeholder="www.example.com"
-                                required
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
-                            />
-
-                            {errors.website && (
-                                <p className="mt-1 text-sm text-destructive">
-                                    {errors.website}
-                                </p>
-                            )}
-                        </div>
-
-                        {/* Tags */}
-                        <div>
-                            <label
-                                htmlFor="tags"
-                                className="text-sm font-medium"
-                            >
-                                {t('tags')}
-                            </label>
-
-                            <input
-                                id="tags"
-                                name="tags"
-                                type="text"
-                                value={data.tags}
-                                onChange={(e) =>
-                                    setData('tags', e.target.value)
-                                }
-                                required
-                                maxLength={120}
-                                placeholder="e.g. laptop, electronics, technology"
-                                className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
-                            />
-
-                            {errors.tags && (
-                                <p className="mt-1 text-sm text-destructive">
-                                    {errors.tags}
                                 </p>
                             )}
                         </div>
@@ -263,19 +281,16 @@ export default function EditProduct({ product }: Props) {
                                 name="description"
                                 value={data.description}
                                 onChange={(e) =>
-                                    setData(
-                                        'description',
-                                        e.target.value,
-                                    )
+                                    setData('description', e.target.value)
                                 }
                                 required
                                 rows={5}
                                 maxLength={600}
-                                className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background px-4 py-2.5 text-base outline-none transition focus:ring-2 focus:ring-ring"
+                                className="border-input focus:ring-ring mt-1.5 w-full resize-none rounded-xl border bg-background px-4 py-2.5 text-base transition outline-none focus:ring-2"
                             />
 
                             {errors.description && (
-                                <p className="mt-1 text-sm text-destructive">
+                                <p className="text-destructive mt-1 text-sm">
                                     {errors.description}
                                 </p>
                             )}
@@ -288,7 +303,6 @@ export default function EditProduct({ product }: Props) {
                             </span>
 
                             <div className="mt-2 flex items-center gap-4">
-
                                 {/* Preview */}
                                 {imageDraft ? (
                                     <img
@@ -301,22 +315,19 @@ export default function EditProduct({ product }: Props) {
                                 ) : (
                                     <div className="grid size-20 place-items-center rounded-xl bg-muted text-xs text-muted-foreground">
                                         {t('noImage')}
-
                                     </div>
                                 )}
 
                                 <div className="flex flex-col items-start gap-2">
-
                                     {/* Choose image */}
                                     <label className="cursor-pointer rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary">
                                         {t('chooseImage')}
+
                                         <input
                                             type="file"
                                             accept="image/*"
                                             hidden
-                                            onChange={
-                                                handleImageChange
-                                            }
+                                            onChange={handleImageChange}
                                         />
                                     </label>
 
@@ -325,7 +336,7 @@ export default function EditProduct({ product }: Props) {
                                         <button
                                             type="button"
                                             onClick={removeImage}
-                                            className="px-1 text-xs text-destructive hover:underline"
+                                            className="text-destructive px-1 text-xs hover:underline"
                                         >
                                             {t('removeImage')}
                                         </button>
@@ -334,7 +345,7 @@ export default function EditProduct({ product }: Props) {
                             </div>
 
                             {errors.image && (
-                                <p className="mt-1 text-sm text-destructive">
+                                <p className="text-destructive mt-1 text-sm">
                                     {errors.image}
                                 </p>
                             )}
@@ -343,7 +354,6 @@ export default function EditProduct({ product }: Props) {
 
                     {/* Buttons */}
                     <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-
                         <Link
                             href="/products/manage"
                             className="rounded-xl px-5 py-2.5 text-center text-sm font-medium transition-colors hover:bg-secondary"
@@ -356,9 +366,7 @@ export default function EditProduct({ product }: Props) {
                             disabled={processing}
                             className="rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                            {processing
-                                ? 'Updating...'
-                                : t('save')}
+                            {processing ? 'Updating...' : t('save')}
                         </button>
                     </div>
                 </form>
