@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
@@ -14,12 +13,12 @@ class Product extends Model
 
     protected $fillable = [
         'title',
-        'image',
-        'tags',
-        'company',
-        'location',
-        'website',
         'description',
+        'price',
+        'category',
+        'condition',
+        'location',
+        'image',
         'user_id',
     ];
 
@@ -27,34 +26,20 @@ class Product extends Model
         'image_url',
     ];
 
-
     public function scopeFilter(Builder $query, array $filters)
     {
-        if ($filters['tag'] ?? false) {
-            $query->where(
-                'tags',
-                'like',
-                '%' . request('tag') . '%'
-            );
+        if ($filters['category'] ?? false) {
+            $query->where('category', $filters['category']);
         }
 
         if ($filters['search'] ?? false) {
-            $query->where(function ($query) {
-                $query->where(
-                    'title',
-                    'like',
-                    '%' . request('search') . '%'
-                )
-                ->orWhere(
-                    'description',
-                    'like',
-                    '%' . request('search') . '%'
-                )
-                ->orWhere(
-                    'tags',
-                    'like',
-                    '%' . request('search') . '%'
-                );
+            $search = $filters['search'];
+
+            $query->where(function ($query) use ($search) {
+                $query->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%')
+                    ->orWhere('category', 'like', '%' . $search . '%')
+                    ->orWhere('location', 'like', '%' . $search . '%');
             });
         }
     }
@@ -66,17 +51,15 @@ class Product extends Model
     }
 
     public function getImageUrlAttribute(): ?string
-   {
-    if (!$this->image) {
-        return null;
-    }
-
-    return rtrim(config('services.supabase.url'), '/')
-        . '/storage/v1/object/public/'
-        . config('filesystems.disks.s3.bucket')
-        . '/'
-        . ltrim($this->image, '/');
+    {
+        if (!$this->image) {
+            return null;
         }
 
+        return rtrim(config('services.supabase.url'), '/')
+            . '/storage/v1/object/public/'
+            . config('filesystems.disks.s3.bucket')
+            . '/'
+            . ltrim($this->image, '/');
+    }
 }
-

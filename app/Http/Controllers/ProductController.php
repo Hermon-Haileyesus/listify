@@ -26,9 +26,11 @@ class ProductController extends Controller
     // Show single product
     public function show(Product $product)
     {
+        $product->load('user');
         return Inertia::render('products/show', [
             'product' => $product,
         ]);
+
     }
 
     // Show create form
@@ -40,15 +42,14 @@ class ProductController extends Controller
     // Store product
     public function store(Request $request)
     {
-        $formFields = $request->validate([
-            'title' => 'required',
-            'company' => ['required', 'unique:products,company'],
-            'location' => 'required',
-            'website' => 'required',
-            'tags' => 'required',
-            'description' => 'required',
-            'image' => ['nullable', 'image', 'max:2048'],
-        ]);
+    $formFields = $request->validate([
+    'title' => ['required', 'string', 'max:255'],
+    'price' => ['required', 'numeric', 'min:0'],
+    'category' => ['required', 'string', 'max:255'],
+    'condition' => ['required', 'string', 'max:255'],
+    'location' => ['required', 'string', 'max:255'],
+    'description' => ['required', 'string'],
+    'image' => ['nullable', 'image', 'max:2048'],]);
 
         // Upload image to Supabase Storage
         // Only the path is stored in the database.
@@ -87,15 +88,13 @@ class ProductController extends Controller
         }
 
         $formFields = $request->validate([
-            'title' => 'required',
-            'company' => 'required',
-            'location' => 'required',
-            'website' => 'required',
-            'tags' => 'required',
-            'description' => 'required',
-            'image' => ['nullable', 'image', 'max:2048'],
-            'remove_image' => ['nullable', 'boolean'],
-        ]);
+        'title' => ['required', 'string', 'max:255'],
+        'price' => ['required', 'numeric', 'min:0'],
+        'category' => ['required', 'string', 'max:255'],
+        'condition' => ['required', 'string', 'max:255'],
+        'location' => ['required', 'string', 'max:255'],
+        'description' => ['required', 'string'],
+        'image' => ['nullable', 'image', 'max:2048'],]);
 
         // Remove image
         if ($request->boolean('remove_image')) {

@@ -11,18 +11,23 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema ::create('products', function (Blueprint $table) {
+        Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('cascade');
+
             $table->string('title');
             $table->string('image')->nullable();
-            $table->string('tags');
-            $table->string('company');
+            $table->decimal('price', 10, 2);
+            $table->string('category');
+            $table->string('condition');
             $table->string('location');
-            $table->string('website');
             $table->longText('description');
+
             $table->timestamps();
-             });
+        });
     }
 
     /**
