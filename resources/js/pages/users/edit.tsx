@@ -25,13 +25,7 @@ export default function EditAccount() {
 
     const [showMessage, setShowMessage] = useState(true);
 
-    const {
-        data,
-        setData,
-        put,
-        processing,
-        errors,
-    } = useForm({
+    const { data, setData, put, processing, errors } = useForm({
         name: auth.user.name,
         email: auth.user.email,
         password: '',
@@ -88,7 +82,7 @@ export default function EditAccount() {
             {flash?.message && showMessage && (
                 <section className="mx-auto w-full max-w-md px-5">
                     <div className="rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">
-                        {flash.message}
+                        {t(flash.message)}
                     </div>
                 </section>
             )}
@@ -103,22 +97,15 @@ export default function EditAccount() {
                     {t('updateAccountSub')}
                 </p>
 
-                <form
-                    className="mt-8 space-y-5"
-                    onSubmit={submit}
-                >
+                <form className="mt-8 space-y-5" onSubmit={submit}>
                     {/* Name */}
                     <label className="block">
-                        <span className="text-sm font-medium">
-                            {t('companyName')}
-                        </span>
+                        <span className="text-sm font-medium">{t('name')}</span>
 
                         <input
                             type="text"
                             value={data.name}
-                            onChange={(e) =>
-                                setData('name', e.target.value)
-                            }
+                            onChange={(e) => setData('name', e.target.value)}
                             required
                             minLength={3}
                             maxLength={120}
@@ -141,9 +128,7 @@ export default function EditAccount() {
                         <input
                             type="email"
                             value={data.email}
-                            onChange={(e) =>
-                                setData('email', e.target.value)
-                            }
+                            onChange={(e) => setData('email', e.target.value)}
                             required
                             className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
                         />
@@ -199,10 +184,7 @@ export default function EditAccount() {
                             type="password"
                             value={data.password_confirmation}
                             onChange={(e) =>
-                                setData(
-                                    'password_confirmation',
-                                    e.target.value
-                                )
+                                setData('password_confirmation', e.target.value)
                             }
                             autoComplete="new-password"
                             className="mt-1 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:ring-2 focus:ring-primary"
@@ -229,9 +211,7 @@ export default function EditAccount() {
                             disabled={processing}
                             className="flex-1 rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                            {processing
-                                ? t('saving')
-                                : t('save')}
+                            {processing ? t('saving') : t('save')}
                         </button>
                     </div>
                 </form>
