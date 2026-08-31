@@ -30,8 +30,9 @@ export default function ShowProduct({ product }: Props) {
                             {product.title}
                         </h1>
 
-                        <p className="mt-3 text-sm uppercase tracking-wide text-muted-foreground">
-                            {product.category} · {product.location}
+                        <p className="mt-3 text-sm tracking-wide text-muted-foreground uppercase">
+                            {t(product.category.toLowerCase())} ·{' '}
+                            {product.location}
                         </p>
                     </div>
 
@@ -62,39 +63,42 @@ export default function ShowProduct({ product }: Props) {
                 {/* Product Details */}
                 <dl className="mt-10 grid gap-4 rounded-2xl border border-border bg-card p-6 sm:grid-cols-3">
                     <div>
-                        <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                        <dt className="text-xs tracking-wide text-muted-foreground uppercase">
                             {t('category')}
                         </dt>
 
                         <dd className="mt-1 font-medium">
-                            {product.category}
+                            {' '}
+                            {t(product.category.toLowerCase())}
                         </dd>
                     </div>
 
                     <div>
-                        <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                        <dt className="text-xs tracking-wide text-muted-foreground uppercase">
                             {t('condition')}
                         </dt>
 
                         <dd className="mt-1 font-medium">
-                            {product.condition}
+                            {t(
+                                product.condition
+                                    .toLowerCase()
+                                    .replace(' ', ''),
+                            )}
                         </dd>
                     </div>
 
                     <div>
-                        <dt className="text-xs uppercase tracking-wide text-muted-foreground">
+                        <dt className="text-xs tracking-wide text-muted-foreground uppercase">
                             {t('location')}
                         </dt>
 
-                        <dd className="mt-1 font-medium">
-                            {product.location}
-                        </dd>
+                        <dd className="mt-1 font-medium">{product.location}</dd>
                     </div>
                 </dl>
 
                 {/* Seller */}
                 <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-                    <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                    <p className="text-xs tracking-wide text-muted-foreground uppercase">
                         {t('seller')}
                     </p>
 

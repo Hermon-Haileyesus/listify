@@ -55,19 +55,18 @@ export default function ManageProducts({ products }: Props) {
         <Layout>
             <Head title={t('manageProducts')} />
 
-            <section className="max-w-5xl px-5 py-12 mx-auto">
+            <section className="mx-auto max-w-5xl px-5 py-12">
                 <Link
                     href="/"
-                    className="text-sm md:text-xl text-muted-foreground underline underline-offset-4"
+                    className="text-sm text-muted-foreground underline underline-offset-4 md:text-xl"
                 >
                     ← {t('backToListings')}
                 </Link>
             </section>
             <section className="mx-auto w-full max-w-5xl flex-1 px-5 py-12">
-
                 {/* Success message */}
                 {flash?.message && showMessage && (
-                    <div className="mb-6 rounded-l  bg-primary px-5 py-2.5 text-XL font-medium text-primary-foreground">
+                    <div className="text-XL mb-6 rounded-l bg-primary px-5 py-2.5 font-medium text-primary-foreground">
                         {t(flash.message)}
                     </div>
                 )}
@@ -88,10 +87,7 @@ export default function ManageProducts({ products }: Props) {
                         href="/products/create"
                         className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
                     >
-                        <span
-                            aria-hidden
-                            className="text-lg leading-none"
-                        >
+                        <span aria-hidden className="text-lg leading-none">
                             +
                         </span>
 
@@ -114,7 +110,6 @@ export default function ManageProducts({ products }: Props) {
                         </Link>
                     </div>
                 ) : (
-
                     /* Products */
                     <ul className="mt-8 space-y-4">
                         {products.map((product) => (
@@ -123,14 +118,21 @@ export default function ManageProducts({ products }: Props) {
                                 className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-card p-4"
                             >
                                 {/* Product image */}
-                                 <img
-                                    src={product.image_url || '/images/no-image.png'}
-                                    alt={product.image ? product.title : t('noImage')}
+                                <img
+                                    src={
+                                        product.image_url ||
+                                        '/images/no-image.png'
+                                    }
+                                    alt={
+                                        product.image
+                                            ? product.title
+                                            : t('noImage')
+                                    }
                                     loading="lazy"
                                     width={80}
                                     height={80}
                                     className="size-20 shrink-0 rounded-xl object-cover"
-                                    />
+                                />
 
                                 {/* Product information */}
                                 <div className="min-w-0 flex-1">
@@ -138,8 +140,9 @@ export default function ManageProducts({ products }: Props) {
                                         {product.title}
                                     </p>
 
-                                    <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                                        {product.category} · {product.location}
+                                    <p className="text-xs tracking-wide text-muted-foreground uppercase">
+                                        {t(product.category.toLowerCase())} ·{' '}
+                                        {product.location}
                                     </p>
 
                                     <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
@@ -149,7 +152,6 @@ export default function ManageProducts({ products }: Props) {
 
                                 {/* Actions */}
                                 <div className="flex w-full gap-2 sm:w-auto">
-
                                     {/* Edit */}
                                     <Link
                                         href={`/products/${product.id}/edit`}
@@ -161,10 +163,8 @@ export default function ManageProducts({ products }: Props) {
                                     {/* Delete */}
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setDeleting(product)
-                                        }
-                                        className="rounded-full border border-destructive/40 px-4 py-2 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10"
+                                        onClick={() => setDeleting(product)}
+                                        className="border-destructive/40 text-destructive hover:bg-destructive/10 rounded-full border px-4 py-2 text-sm font-medium transition-colors"
                                     >
                                         {t('delete')}
                                     </button>
@@ -177,9 +177,7 @@ export default function ManageProducts({ products }: Props) {
 
             {/* Delete confirmation overlay */}
             {deleting && (
-                <Overlay
-                    onClose={() => setDeleting(null)}
-                >
+                <Overlay onClose={() => setDeleting(null)}>
                     <h2 className="text-lg font-semibold tracking-tight">
                         {t('deleteTitle')}
                     </h2>
@@ -192,7 +190,6 @@ export default function ManageProducts({ products }: Props) {
                     </p>
 
                     <div className="mt-6 flex justify-end gap-2">
-
                         {/* Cancel */}
                         <button
                             type="button"
@@ -206,7 +203,7 @@ export default function ManageProducts({ products }: Props) {
                         <button
                             type="button"
                             onClick={deleteProduct}
-                            className="rounded-xl bg-destructive px-5 py-2.5 text-sm font-medium text-destructive-foreground transition-opacity hover:opacity-90"
+                            className="bg-destructive text-destructive-foreground rounded-xl px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-90"
                         >
                             {t('delete')}
                         </button>

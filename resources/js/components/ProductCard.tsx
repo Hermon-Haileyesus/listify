@@ -34,8 +34,8 @@ export default function ProductCard({ product }: ProductCardProps) {
                     </span>
                 </div>
 
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                    {product.category} · {product.location}
+                <p className="text-xs tracking-wide text-muted-foreground uppercase">
+                    {t(product.category.toLowerCase())} · {product.location}
                 </p>
 
                 <p className="line-clamp-2 text-sm text-muted-foreground">
@@ -44,7 +44,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
                 <div className="flex items-center justify-between border-t border-border pt-3">
                     <span className="text-xs text-muted-foreground">
-                        {t('condition')}: {product.condition}
+                        {t('condition')}:{' '}
+                        {t(product.condition.toLowerCase().replace(' ', ''))}
                     </span>
 
                     <Link
