@@ -30,7 +30,6 @@ class ProductController extends Controller
         return Inertia::render('products/show', [
             'product' => $product,
         ]);
-
     }
 
     // Show create form
@@ -42,14 +41,15 @@ class ProductController extends Controller
     // Store product
     public function store(Request $request)
     {
-    $formFields = $request->validate([
-    'title' => ['required', 'string', 'max:255'],
-    'price' => ['required', 'numeric', 'min:0'],
-    'category' => ['required', 'string', 'max:255'],
-    'condition' => ['required', 'string', 'max:255'],
-    'location' => ['required', 'string', 'max:255'],
-    'description' => ['required', 'string'],
-    'image' => ['nullable', 'image', 'max:2048'],]);
+        $formFields = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'category' => ['required', 'string', 'max:255'],
+            'condition' => ['required', 'string', 'max:255'],
+            'location' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'image' => ['nullable', 'image', 'max:5120'],
+        ]);
 
         // Upload image to Supabase Storage
         // Only the path is stored in the database.
@@ -88,13 +88,14 @@ class ProductController extends Controller
         }
 
         $formFields = $request->validate([
-        'title' => ['required', 'string', 'max:255'],
-        'price' => ['required', 'numeric', 'min:0'],
-        'category' => ['required', 'string', 'max:255'],
-        'condition' => ['required', 'string', 'max:255'],
-        'location' => ['required', 'string', 'max:255'],
-        'description' => ['required', 'string'],
-        'image' => ['nullable', 'image', 'max:2048'],]);
+            'title' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'category' => ['required', 'string', 'max:255'],
+            'condition' => ['required', 'string', 'max:255'],
+            'location' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'image' => ['nullable', 'image', 'max:2048'],
+        ]);
 
         // Remove image
         if ($request->boolean('remove_image')) {
@@ -124,9 +125,7 @@ class ProductController extends Controller
             // Upload new image to Supabase
             $formFields['image'] = $request->file('image')
                 ->store('images', 's3');
-        }
-
-        else {
+        } else {
             unset($formFields['image']);
         }
 
