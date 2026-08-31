@@ -1,71 +1,129 @@
 const enCommon = {
-    tagline: "Where companies list what they build",
-    heroTitle: "Discover products from real companies",
+    tagline: "Buy and sell products with people nearby",
+
+    heroTitle: "Discover products from local sellers",
+
     heroText:
-      "Listify is an open marketplace directory. Companies publish their products, buyers browse and connect directly.",
+        "Listify is an open marketplace where people can list products for sale. Browse listings, find what you need, and contact sellers directly.",
+
     login: "Log in",
     register: "Register",
+
     products: "Products",
     browse: "Browse listings",
-    visitWebsite: "Visit website",
+
     backToListings: "Back to Home page",
     about: "About this product",
-    company: "Company",
+
     location: "Location",
     listedBy: "Listed by",
-    footer: "Listify — a directory for company product listings.",
+    seller: "Seller",
+
+    price: "Price",
+    category: "Category",
+    condition: "Condition",
+
+    contactSeller: "Contact seller",
+
+    footer: "Listify — a simple marketplace for buying and selling products.",
+    name: "Name",
     email: "Email",
     password: "Password",
-    companyName: "Company name",
+
     loginTitle: "Log in to Listify",
-    registerTitle: "Create a company account",
-    loginSub: "Manage your company listings.",
-    registerSub: "Start listing your products in minutes.",
+    registerTitle: "Create your Listify account",
+
+    loginSub: "Log in to manage your product listings.",
+    registerSub: "Create an account and start listing your products.",
+
     noAccount: "No account yet?",
     haveAccount: "Already have an account?",
+
     postProduct: "Post product",
     postProductTitle: "Post your product",
-    postProductSub: "Fill in the details to add your product to the directory.",
+
+    postProductSub:
+        "Fill in the details to add your product to the marketplace.",
+
     productName: "Product name",
     productDescription: "Description",
-    productWebsite: "Website",
     productLocation: "Location",
+
     submit: "Submit",
+
     signOut: "Sign out",
     welcome: "Welcome",
+
     posted: "Product posted successfully.",
+
     required: "Required",
+
     manageProducts: "Manage products",
-    manageProductsSub: "Add, edit or remove your company listings.",
+    manageProductsSub: "Add, edit or remove your product listings.",
+
     addProduct: "Add product",
     editProduct: "Edit product",
+
     edit: "Edit",
     delete: "Delete",
     cancel: "Cancel",
     save: "Save",
+
     deleteTitle: "Delete this product?",
     deleteConfirm: "This will permanently remove",
+
     noProducts: "You have no product listings yet.",
+
     noImage: "No image",
     productImage: "Product image",
     chooseImage: "Choose image",
     removeImage: "Remove image",
+
+    selectCategory: "Select a category",
+    selectCondition: "Select condition",
+    select: "Select...",
+    electronics: "Electronics",
+    clothing: "Clothing",
+    furniture: "Furniture",
+    sports: "Sports",
+    vehicles: "Vehicles",
+    other: "Other",
+
+    new: "New",
+    likeNew: "Like new",
+    good: "Good",
+    fair: "Fair",
+    poor: "Poor",
+
     editAccount: "Edit Account",
     updateAccountSub: "Update your account information.",
+
     changePassword: "Change Password",
-    changePasswordSub: "Leave these fields empty if you do not want to change your password.",
+
+    changePasswordSub:
+        "Leave these fields empty if you do not want to change your password.",
+
     confirmPassword: "Confirm Password",
+    creatingAccount: "Creating account...",
+
     saving: "Saving...",
+
     deleteAccount: "Delete Account",
     deleteAccountTitle: "Delete Account?",
-    deleteAccountConfirm: "Are you sure you want to delete your account? This action cannot be undone.",
-    accountUpdated: "Account updated successfully!",
-productCreated: "Product created successfully!",
-productUpdated: "Product updated successfully!",
-productDeleted: "Product deleted successfully!",
-loggedIn: "You are now logged in!",
-loggedOut: "You have been logged out!",
-accountDeleted: "Your account has been deleted successfully!",
 
-  }
+    deleteAccountConfirm:
+        "Are you sure you want to delete your account? This action cannot be undone.",
+
+    accountUpdated: "Account updated successfully!",
+
+    productCreated: "Product created successfully!",
+    productUpdated: "Product updated successfully!",
+    productDeleted: "Product deleted successfully!",
+
+    loggedIn: "You are now logged in!",
+    loggedOut: "You have been logged out!",
+
+    accountDeleted: "Your account has been deleted successfully!",
+};
+
 export default enCommon;

@@ -1,71 +1,131 @@
 const fiCommon = {
-tagline: "Täällä yritykset listaavat tuotteensa",
-    heroTitle: "Löydä tuotteita oikeilta yrityksiltä",
+    tagline: "Osta ja myy tuotteita helposti",
+
+    heroTitle: "Löydä tuotteita paikallisilta myyjiltä",
+
     heroText:
-      "Listify on avoin tuotehakemisto. Yritykset julkaisevat tuotteensa ja ostajat löytävät heidät suoraan.",
-    login: "Kirjaudu",
+        "Listify on avoin markkinapaikka, jossa käyttäjät voivat ilmoittaa tuotteita myyntiin. Selaa ilmoituksia, löydä tarvitsemasi tuotteet ja ota suoraan yhteyttä myyjiin.",
+
+    login: "Kirjaudu sisään",
     register: "Rekisteröidy",
+
     products: "Tuotteet",
-    browse: "Selaa listauksia",
-    visitWebsite: "Siirry sivustolle",
-    backToListings: "Takaisin Kotisivulle",
-    about: "Tietoa tuotteesta",
-    company: "Yritys",
+    browse: "Selaa ilmoituksia",
+
+    backToListings: "Takaisin etusivulle",
+    about: "Tietoja tuotteesta",
+
     location: "Sijainti",
-    listedBy: "Listannut",
-    footer: "Listify — yritysten tuotelistausten hakemisto.",
+    listedBy: "Ilmoittaja",
+    seller: "Myyjä",
+
+    price: "Hinta",
+    category: "Kategoria",
+    condition: "Kunto",
+
+    contactSeller: "Ota yhteyttä myyjään",
+
+    footer:
+        "Listify — helppo markkinapaikka tuotteiden ostamiseen ja myymiseen.",
+    name: "Nimi",
     email: "Sähköposti",
     password: "Salasana",
-    companyName: "Yrityksen nimi",
-    loginTitle: "Kirjaudu Listifyyn",
-    registerTitle: "Luo yritystili",
-    loginSub: "Hallitse yrityksesi listauksia.",
-    registerSub: "Aloita tuotteiden listaus minuuteissa.",
-    noAccount: "Eikö sinulla ole tiliä?",
+
+    loginTitle: "Kirjaudu Listify-palveluun",
+    registerTitle: "Luo Listify-tili",
+
+    loginSub: "Kirjaudu sisään hallitaksesi tuoteilmoituksiasi.",
+    registerSub: "Luo tili ja aloita tuotteiden ilmoittaminen.",
+
+    noAccount: "Eikö sinulla ole vielä tiliä?",
     haveAccount: "Onko sinulla jo tili?",
-    postProduct: "Lisää tuote",
-    postProductTitle: "Lisää tuotteesi",
-    postProductSub: "Täytä tiedot lisätäksesi tuotteesi hakemistoon.",
+
+    postProduct: "Ilmoita tuote",
+    postProductTitle: "Ilmoita tuotteesi",
+
+    postProductSub:
+        "Täytä tuotteen tiedot lisätäksesi sen markkinapaikalle.",
+
     productName: "Tuotteen nimi",
     productDescription: "Kuvaus",
-    productWebsite: "Verkkosivu",
     productLocation: "Sijainti",
+
     submit: "Lähetä",
+
     signOut: "Kirjaudu ulos",
     welcome: "Tervetuloa",
-    posted: "Tuote lisätty onnistuneesti.",
+
+    posted: "Tuote ilmoitettu onnistuneesti.",
+
     required: "Pakollinen",
+
     manageProducts: "Hallitse tuotteita",
-    manageProductsSub: "Lisää, muokkaa tai poista yrityksesi listauksia.",
+    manageProductsSub:
+        "Lisää, muokkaa tai poista tuoteilmoituksiasi.",
+
     addProduct: "Lisää tuote",
     editProduct: "Muokkaa tuotetta",
+
     edit: "Muokkaa",
     delete: "Poista",
     cancel: "Peruuta",
     save: "Tallenna",
+
     deleteTitle: "Poistetaanko tämä tuote?",
-    deleteConfirm: "Tämä poistaa pysyvästi",
-    noProducts: "Sinulla ei ole vielä tuotelistauksia.",
+    deleteConfirm: "Tämä poistaa tuotteen pysyvästi:",
+
+    noProducts: "Sinulla ei ole vielä tuoteilmoituksia.",
+
     noImage: "Ei kuvaa",
-    productImage: "Tuotekuva",
+    productImage: "Tuotteen kuva",
     chooseImage: "Valitse kuva",
     removeImage: "Poista kuva",
+
+    selectCategory: "Valitse kategoria",
+    selectCondition: "Valitse kunto",
+    select: "Valitse...",
+    electronics: "Elektroniikka",
+    clothing: "Vaatteet",
+    furniture: "Huonekalut",
+    sports: "Urheilu",
+    vehicles: "Ajoneuvot",
+    other: "Muu",
+
+    new: "Uusi",
+    likeNew: "Kuin uusi",
+    good: "Hyvä",
+    fair: "Tyydyttävä",
+    poor: "Huono",
+
     editAccount: "Muokkaa tiliä",
-    updateAccountSub: "Päivitä tilisi tiedot.",
+    updateAccountSub: "Päivitä tilisi tietoja.",
+
     changePassword: "Vaihda salasana",
-    changePasswordSub: "Jätä nämä kentät tyhjiksi, jos et halua vaihtaa salasanaasi.",
+
+    changePasswordSub:
+        "Jätä nämä kentät tyhjiksi, jos et halua vaihtaa salasanaasi.",
+
     confirmPassword: "Vahvista salasana",
+    creatingAccount: "Luodaan tiliä...",
+
     saving: "Tallennetaan...",
+
     deleteAccount: "Poista tili",
     deleteAccountTitle: "Poistetaanko tili?",
-    deleteAccountConfirm: "Haluatko varmasti poistaa tilisi? Tätä toimintoa ei voi kumota.",
-    accountUpdated: "Tili päivitettiin onnistuneesti!",
-    productCreated: "Tuote lisättiin onnistuneesti!",
-    productUpdated: "Tuote päivitettiin onnistuneesti!",
-    productDeleted: "Tuote poistettiin onnistuneesti!",
+
+    deleteAccountConfirm:
+        "Haluatko varmasti poistaa tilisi? Tätä toimintoa ei voi peruuttaa.",
+
+    accountUpdated: "Tili päivitetty onnistuneesti!",
+
+    productCreated: "Tuote luotu onnistuneesti!",
+    productUpdated: "Tuote päivitetty onnistuneesti!",
+    productDeleted: "Tuote poistettu onnistuneesti!",
+
     loggedIn: "Olet nyt kirjautunut sisään!",
     loggedOut: "Olet kirjautunut ulos!",
-    accountDeleted: "Tilisi poistettiin onnistuneesti!",
 
-}
+    accountDeleted: "Tilisi on poistettu onnistuneesti!",
+};
+
 export default fiCommon;
