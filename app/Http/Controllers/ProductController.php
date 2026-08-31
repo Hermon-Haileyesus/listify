@@ -94,7 +94,7 @@ class ProductController extends Controller
             'condition' => ['required', 'string', 'max:255'],
             'location' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
-            'image' => ['nullable', 'image', 'max:2048'],
+            'image' => ['nullable', 'image', 'max:5120'],
         ]);
 
         // Remove image
