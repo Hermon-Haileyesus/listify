@@ -9,12 +9,16 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libicu-dev \
     && docker-php-ext-install \
-        pdo_pgsql \
-        zip \
-        intl \
-        bcmath \
-        opcache \
+    pdo_pgsql \
+    zip \
+    intl \
+    bcmath \
+    opcache \
     && rm -rf /var/lib/apt/lists/*
+
+# Configure PHP upload limits
+RUN echo "upload_max_filesize=10M" > /usr/local/etc/php/conf.d/uploads.ini \
+    && echo "post_max_size=12M" >> /usr/local/etc/php/conf.d/uploads.ini
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
