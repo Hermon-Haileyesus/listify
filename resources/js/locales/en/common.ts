@@ -11,6 +11,7 @@ const enCommon = {
 
     products: "Products",
     browse: "Browse listings",
+    searchPlaceholder: "Search products...",
 
     backToListings: "Back to Home page",
     about: "About this product",
