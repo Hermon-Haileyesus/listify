@@ -68,7 +68,7 @@ return (
                         {user && (
                             <Link
                                 href="/products/manage"
-                                className="hidden tracking-wide rounded-full bg-primary px-4 py-2 text-md font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex"
+                                className="hidden tracking-wide rounded-full bg-primary px-4 py-1 text-md font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex"
                             >
                                 {t('manageProducts')}
                             </Link>
@@ -195,7 +195,7 @@ return (
                         ) : (
                             <Link
                                 href="/login"
-                                className="rounded-full bg-primary px-2 md:px-4 py-2 text-sm md:text-lg font-medium text-primary-foreground hover:opacity-90 tracking-wide"
+                                className="rounded-full bg-primary px-2 md:px-4 py-1 text-sm md:text-lg font-medium text-primary-foreground hover:opacity-90 tracking-wide"
                             >
                                 {t('login')}
                             </Link>
