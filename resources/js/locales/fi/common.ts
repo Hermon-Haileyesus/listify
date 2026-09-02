@@ -11,7 +11,7 @@ const fiCommon = {
 
     products: "Tuotteet",
     browse: "Selaa ilmoituksia",
-
+    searchPlaceholder: "Hae tuotteita...",
     backToListings: "Takaisin etusivulle",
     about: "Tietoja tuotteesta",
 
