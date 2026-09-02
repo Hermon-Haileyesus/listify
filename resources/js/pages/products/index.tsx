@@ -82,7 +82,7 @@ export default function Products({ products }: Props) {
 
                 <a
                     href="/products/create"
-                    className="mt-8 inline-flex rounded-full bg-primary px-6 py-3 text-sm md:text-lg tracking-wide font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                    className="mt-8 inline-flex rounded-full bg-primary px-6 py-1 text-sm md:text-lg tracking-wide font-medium text-primary-foreground transition-opacity hover:opacity-90"
                 >
                     {t('postProduct')}
                 </a>
